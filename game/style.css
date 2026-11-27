@@ -1,0 +1,59 @@
+/* Палитра Omarchy Solitude: /usr/share/omarchy/themes/solitude/colors.toml */
+:root {
+  color-scheme: dark;
+  --background: #101315;
+  --surface: #0c0e10;
+  --deep: #080a0b;
+  --foreground: #cacccc;
+  --secondary: #a5aeb4;
+  --accent: #798186;
+  --selection: #343d41;
+  --border: #4b4e55;
+}
+* { box-sizing: border-box; }
+body { max-width: 500px; margin: 42px auto; padding: 0 18px; background: var(--background); color: var(--foreground); font: 13px "JetBrainsMono Nerd Font", "JetBrains Mono", "DejaVu Sans Mono", monospace; }
+header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 26px; }
+h1 { margin: 0; color: var(--foreground); font-size: 22px; font-weight: normal; }
+header span { color: var(--secondary); font: 11px monospace; }
+.stats { display: flex; justify-content: space-between; margin: 0 0 14px; color: var(--secondary); font-size: 12px; }
+.stats b { margin-left: 5px; color: var(--foreground); font: 16px monospace; }
+#board { display: block; width: 100%; background: var(--surface); outline: 1px solid var(--border); }
+#status { margin: 18px 0 6px; font-size: 13px; }
+#bonus { min-height: 16px; margin: 0 0 20px; color: #c9c2b4; font-size: 12px; }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; }
+button, select { padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--foreground); font: inherit; cursor: pointer; }
+button:hover, select:hover { background: var(--selection); }
+button:disabled { color: var(--accent); cursor: default; background: var(--surface); }
+button:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid #a8adb0; outline-offset: 3px; }
+#start { background: var(--accent); border-color: var(--accent); color: var(--deep); }
+#start:hover { background: #a8adb0; }
+.controls label { margin-left: auto; display: flex; gap: 8px; align-items: center; color: var(--secondary); font-size: 12px; }
+.help { color: var(--secondary); font-size: 12px; margin: 16px 0 24px; }
+.skins { border-top: 1px solid #1e1e1e; padding-top: 20px; }
+.skins h2, .donations h2 { margin: 0 0 14px; font-size: 13px; font-weight: normal; color: var(--foreground); }
+.skin-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.skin { padding: 12px 8px; background: var(--surface); text-align: left; }
+.skin strong { display: block; margin-top: 12px; font-size: 12px; font-weight: normal; }
+.skin small { display: block; margin-top: 5px; color: var(--secondary); font-size: 11px; }
+.sample { display: flex; align-items: center; height: 29px; gap: 2px; }
+.sample i { display: block; width: 16px; height: 16px; background: var(--body); }
+.sample i:nth-child(even) { background: var(--stripe); }
+.sample i:last-child { background: var(--head); position: relative; }
+.sample i:last-child::after { content: ''; position: absolute; width: 2px; height: 2px; right: 3px; top: 3px; background: var(--deep); box-shadow: 0 7px var(--deep); }
+.shop-note { margin: 12px 0 0; color: var(--secondary); font-size: 11px; }
+.donations { border-top: 1px solid #1e1e1e; margin-top: 24px; padding-top: 18px; }
+.donations p, .donations label, #copy-status { color: var(--secondary); font-size: 12px; line-height: 1.6; }
+#donation-address { width: 100%; display: block; margin: 4px 0 10px; padding: 9px; font: inherit; color: var(--foreground); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+#copy-status { display: inline-block; }
+details { border-top: 1px solid #1e1e1e; margin-top: 24px; padding: 16px 0; font-size: 12px; color: var(--secondary); line-height: 1.6; }
+summary { cursor: pointer; color: var(--foreground); }
+details p { margin-bottom: 0; }
+dialog { width: min(340px, 90vw); padding: 24px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--foreground); }
+dialog::backdrop { background: #080a0bcc; }
+dialog h2 { margin: 0 0 20px; font-size: 18px; font-weight: normal; }
+dialog .sample { height: 75px; justify-content: center; background: var(--background); }
+dialog .sample i { width: 25px; height: 25px; }
+dialog .sample i:last-child::after { right: 5px; top: 6px; width: 3px; height: 3px; box-shadow: 0 8px var(--deep); }
+dialog p { font-size: 13px; line-height: 1.5; }
+dialog button { margin-top: 8px; }
+@media (max-width: 420px) { body { margin-top: 24px; } .controls label { width: 100%; margin-top: 5px; } .skin-list { gap: 6px; } .sample { gap: 1px; } .sample i { width: 14px; height: 14px; } }

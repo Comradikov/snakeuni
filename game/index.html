@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101315">
+  <title>Змейка</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Змейка</h1><span>20 × 20</span></header>
+  <main>
+    <p class="stats"><span>Счёт <b id="score">0</b></span><span>Рекорд <b id="best">0</b></span><span>Уровень <b id="level">1</b></span></p>
+    <canvas id="board" width="400" height="400" aria-label="Игровое поле"></canvas>
+    <p id="status" role="status">Нажми «Новая игра».</p>
+    <p id="bonus"></p>
+    <div class="controls">
+      <button id="start">Новая игра</button>
+      <button id="pause" disabled>Пауза</button>
+      <label>Скин
+        <select id="color">
+          <option value="#9fa5a9">Пепел</option>
+          <option value="#798186">Сталь</option>
+          <option value="#aeaeae">Серебро</option>
+        </select>
+      </label>
+    </div>
+    <p class="help">Стрелки / WASD — движение · Пробел — пауза</p>
+    <section class="skins" aria-labelledby="skins-title">
+      <h2 id="skins-title">Донатные скины</h2>
+      <div id="skin-list" class="skin-list"></div>
+      <p class="shop-note">Можно посмотреть. Покупки пока недоступны.</p>
+    </section>
+    <section class="donations" aria-labelledby="donation-title">
+      <h2 id="donation-title">Поддержать игру</h2>
+      <p>Отправь любую сумму в TRX через свой кошелёк. Донат добровольный.</p>
+      <label for="donation-address">Адрес в сети TRON</label>
+      <input id="donation-address" type="text" readonly spellcheck="false" value="TE3j4qrUUQkQBUBYtQiXqdzHnnxeV5kibG">
+      <button id="copy-address" type="button">Скопировать адрес</button>
+      <span id="copy-status" role="status"></span>
+    </section>
+    <details>
+      <summary>Правила и события</summary>
+      <p>После пяти яблок появляется золотое: +5 очков, исчезает через 6 секунд. Каждые 10 очков змейка ускоряется и появляется серый блок — его нельзя касаться.</p>
+      <p>Края поля сквозные: змейка появляется с противоположной стороны. Каждые 20 секунд на 8 секунд включаются двойные очки или замедление.</p>
+    </details>
+  </main>
+  <dialog id="skin-dialog" aria-labelledby="skin-name" aria-describedby="skin-info">
+    <h2 id="skin-name"></h2>
+    <div id="skin-preview" class="sample" aria-hidden="true"></div>
+    <p id="skin-info"></p>
+    <p>Оплата пока не подключена.</p>
+    <button id="close-skin">Закрыть</button>
+  </dialog>
+  <script src="game.js"></script>
+</body>
+</html>
